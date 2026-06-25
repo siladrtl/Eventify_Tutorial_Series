@@ -9,13 +9,15 @@ namespace Eventify_Tutorial_Series.Application.Abstractions.Services.Concrete
 {
     public class ExportService
     {
-        private readonly IFileService _fileService;
         private readonly ITextService _textService;
+        private readonly IFileService _fileService; // field, sınıfın her yerinden erişilebilen, kalıcı değişkenler
+        
 
-        public ExportService(IFileService fileService, ITextService textService) //sınıf oluşturulurken çalışır, beni oluşturmak istiyorsan IFileService ve ITextService türünde parametreler vermelisin, bu parametreleri _fileService ve _textService alanlarına atar
+        public ExportService(ITextService textService, IFileService fileService,) //sınıf oluşturulurken çalışır, beni oluşturmak istiyorsan IFileService ve ITextService türünde parametreler vermelisin, bu parametreleri _fileService ve _textService alanlarına atar
         {
-            _fileService = fileService; //metotlar hazırda bekliyor, ben ExportService sınıfı oluşturulurken IFileService ve ITextService türünde parametreler alacak ve bu parametreleri _fileService ve _textService alanlarına atayacak
+            //metotlar hazırda bekliyor, ben ExportService sınıfı oluşturulurken IFileService ve ITextService türünde parametreler alacak ve bu parametreleri _fileService ve _textService alanlarına atayacak
             _textService = textService;
+            _fileService = fileService;
         }
         public async Task ExportEventAsync(IEnumerable<EventDTO> eventItems, string path)
         {

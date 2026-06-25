@@ -12,7 +12,12 @@ namespace Eventify_Tutorial_Series.Persistence.DbContexts
     public class EventifyDbContext: DbContext
     {
         public DbSet<Event> Events { get; set; }
-
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Event>().OwnsOne(x => x.Location);
+            
+            base.OnModelCreating(modelBuilder);
+        }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
            optionsBuilder.UseInMemoryDatabase("EventifyDb");

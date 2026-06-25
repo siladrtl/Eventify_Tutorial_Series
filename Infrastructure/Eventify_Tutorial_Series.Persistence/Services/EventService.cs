@@ -42,7 +42,9 @@ namespace Eventify_Tutorial_Series.Persistence.Services
 
         public async Task<IEnumerable<EventDTO>> GetAllEventsAsync(Pagination pagination)
         {
-           return await _context.Events.Select(x => new EventDTO //veritabanındaki her bir etkinlik için yeni bir EventDTO nesnesi oluşturulur, bu nesneler Title, Date ve Location özelliklerini içerir, ardından Skip ve Take metotları kullanılarak sayfalama yapılır, son olarak sonuçlar bir listeye dönüştürülür ve asenkron olarak döndürülür
+           return await _context.Events
+           .AsNoTracking()
+           .Select(x => new EventDTO //veritabanındaki her bir etkinlik için yeni bir EventDTO nesnesi oluşturulur, bu nesneler Title, Date ve Location özelliklerini içerir, ardından Skip ve Take metotları kullanılarak sayfalama yapılır, son olarak sonuçlar bir listeye dönüştürülür ve asenkron olarak döndürülür
            { // x, veritabanındaki her bir etkinliği temsil eder.
                Title = x.Title, // yeni oluşturulan EventDTO nesnesinin Title özelliği, veritabanındaki etkinliğin Title özelliği ile doldurulur.
                Date = x.Date,

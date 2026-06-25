@@ -16,7 +16,7 @@ namespace Eventify_Tutorial_Series.Infrastructure.Services
                 if (string.IsNullOrWhiteSpace(path))
                     throw new ArgumentException(nameof(path));
 
-                await File.WriteAllTextAsync(text, path); //verilen text'i belirtilen filePath'e kaydedecek, if'e girmezse
+                await File.WriteAllTextAsync(path, text); //verilen text'i belirtilen filePath'e kaydedecek, if'e girmezse
             }
             catch (Exception ex)
             {

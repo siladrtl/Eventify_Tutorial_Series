@@ -1,11 +1,22 @@
+using Eventify_Tutorial_Series.Application;
+using Eventify_Tutorial_Series.Infrastructure;
+using Eventify_Tutorial_Series.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+builder.Services.AddApplicationServices();
+builder.Services.AddPersistenceServices();
+builder.Services.AddInfrastructureServices();
+
+
 
 var app = builder.Build();
 

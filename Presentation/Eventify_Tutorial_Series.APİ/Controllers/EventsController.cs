@@ -31,5 +31,13 @@ namespace Eventify_Tutorial_Series.APİ.Controllers
             await _eventService.CreateEventAsync(createEventDTO);
             return Ok();
         }
+        [HttpPost("[action]")]
+        public async Task<IActionResult> ExportEvents([FromQuery] Pagination pagination, string path)
+        {
+            var events = await _eventService.GetAllEventsAsync(pagination);
+            await _exportService.ExportEventAsync(events, path);
+            return Ok();
+        }
+
     }
 }
